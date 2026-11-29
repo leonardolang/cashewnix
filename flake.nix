@@ -34,8 +34,15 @@
 
           strictDeps = true;
 
-          buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+          buildInputs = (if pkgs.stdenv.hostPlatform.isDarwin then [
             pkgs.libiconv
+          ] else [
+            pkgs.aws-lc
+            pkgs.zstd
+          ]);
+
+          nativeBuildInputs = lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
+            pkgs.pkg-config
           ];
         };
 
